@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Satisfaction Survey</title>
+    <link rel="stylesheet" href="Css/style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="form-header">
+            <div class="header-content">
+                <img src="Css/logo.png" alt="Company logo" style="max-width:100%;height:auto;display:block;" loading="lazy">
+                <p class="description" contenteditable="true">We value your feedback! Please take a moment to share your experience with us.</p>
+            </div>
+        </div>
+
+        <form id="satisfactionForm" class="satisfaction-form">
+            <!-- Section 1: Personal Information -->
+            <div class="form-section">
+                <h2 class="section-title">Your Information</h2>
+                
+                <div class="form-group">
+                    <label for="name" class="form-label">Full Name *</label>
+                    <input type="text" id="name" name="name" class="form-input" placeholder="Enter your full name" required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="email" class="form-label">Email Address *</label>
+                        <input type="email" id="email" name="email" class="form-input" placeholder="your.email@example.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone" class="form-label">Phone Number</label>
+                        <input type="tel" id="phone" name="phone" class="form-input" placeholder="(+94)77 123 4567">
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Section 2: Service Quality -->
+            <div class="form-section">
+                <h2 class="section-title">Service Quality</h2>
+
+                <div class="form-group">
+                    <label class="form-label">Overall, how satisfied are you with our service? *</label>
+                    <div class="rating-group">
+                        <div class="rating-scale">
+                            <input type="radio" id="rating1" name="overall_satisfaction" value="1" required>
+                            <label for="rating1" class="rating-label">Very Dissatisfied</label>
+                        </div>
+                        <div class="rating-scale">
+                            <input type="radio" id="rating2" name="overall_satisfaction" value="2">
+                            <label for="rating2" class="rating-label">Dissatisfied</label>
+                        </div>
+                        <div class="rating-scale">
+                            <input type="radio" id="rating3" name="overall_satisfaction" value="3">
+                            <label for="rating3" class="rating-label">Neutral</label>
+                        </div>
+                        <div class="rating-scale">
+                            <input type="radio" id="rating4" name="overall_satisfaction" value="4">
+                            <label for="rating4" class="rating-label">Satisfied</label>
+                        </div>
+                        <div class="rating-scale">
+                            <input type="radio" id="rating5" name="overall_satisfaction" value="5">
+                            <label for="rating5" class="rating-label">Very Satisfied</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Quality of Product/Service *</label>
+                    <div class="star-rating" id="qualityRating">
+                        <span class="star" data-value="1">★</span>
+                        <span class="star" data-value="2">★</span>
+                        <span class="star" data-value="3">★</span>
+                        <span class="star" data-value="4">★</span>
+                        <span class="star" data-value="5">★</span>
+                    </div>
+                    <input type="hidden" id="quality_rating" name="quality_rating" value="0">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Customer Support Experience *</label>
+                    <div class="star-rating" id="supportRating">
+                        <span class="star" data-value="1">★</span>
+                        <span class="star" data-value="2">★</span>
+                        <span class="star" data-value="3">★</span>
+                        <span class="star" data-value="4">★</span>
+                        <span class="star" data-value="5">★</span>
+                    </div>
+                    <input type="hidden" id="support_rating" name="support_rating" value="0">
+                </div>
+            </div>
+
+            <!-- Section 3: Experience Details -->
+            <div class="form-section">
+                <h2 class="section-title">Experience Details</h2>
+
+                <div class="form-group">
+                    <label for="visit_frequency" class="form-label">How often do you use our service? *</label>
+                    <select id="visit_frequency" name="visit_frequency" class="form-input form-select" required>
+                        <option value="">Select an option</option>
+                        <option value="first_time">First time</option>
+                        <option value="occasionally">Occasionally</option>
+                        <option value="regularly">Regularly</option>
+                        <option value="frequently">Very Frequently</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Which aspects of our service do you value most? (Check all that apply)</label>
+                    <div class="checkbox-group">
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="quality" name="aspects" value="quality">
+                            <label for="quality">Quality</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="price" name="aspects" value="price">
+                            <label for="price">Price/Value</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="support" name="aspects" value="support">
+                            <label for="support">Customer Support</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="reliability" name="aspects" value="reliability">
+                            <label for="reliability">Reliability</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="innovation" name="aspects" value="innovation">
+                            <label for="innovation">Innovation</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="recommendation" class="form-label">Would you recommend us to others? *</label>
+                    <div class="radio-group">
+                        <div class="radio-item">
+                            <input type="radio" id="recommend_yes" name="recommendation" value="yes" required>
+                            <label for="recommend_yes">Yes, definitely</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" id="recommend_maybe" name="recommendation" value="maybe">
+                            <label for="recommend_maybe">Maybe</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" id="recommend_no" name="recommendation" value="no">
+                            <label for="recommend_no">No</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 4: Feedback -->
+            <div class="form-section">
+                <h2 class="section-title">Your Feedback</h2>
+
+                <div class="form-group">
+                    <label for="positive" class="form-label">What did you like most about our service?</label>
+                    <textarea id="positive" name="positive" class="form-textarea" placeholder="Share your positive experience..." rows="4"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="improvement" class="form-label">What can we improve?</label>
+                    <textarea id="improvement" name="improvement" class="form-textarea" placeholder="Tell us how we can do better..." rows="4"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="additional" class="form-label">Any additional comments?</label>
+                    <textarea id="additional" name="additional" class="form-textarea" placeholder="Feel free to share anything else..." rows="4"></textarea>
+                </div>
+            </div>
+
+            <!-- Submit Button -->
+            <div class="form-section">
+                <button type="submit" class="btn-submit">Submit Response</button>
+                <button type="reset" class="btn-reset">Clear Form</button>
+            </div>
+        </form>
+
+    </div>
+
+    <script src="JS/script.js"></script>
+</body>
+</html>
